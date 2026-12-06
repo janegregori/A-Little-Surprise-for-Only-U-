@@ -11,7 +11,7 @@ const pageStatus = document.getElementById("pageStatus");
 const stage = document.querySelector(".book-stage");
 const music = document.getElementById("birthdayMusic");
 const landscapeMobileQuery = window.matchMedia(
-  "(max-width: 900px) and (orientation: landscape)"
+  "(max-width: 900px)"
 );
 
 // ==========================================
@@ -33,8 +33,8 @@ function fitBookToLandscape() {
 
   const scale = Math.min(
     0.7,
-    stage.clientWidth / (book.offsetWidth * 2),
-    stage.clientHeight / book.offsetHeight
+    stage.clientWidth / (540 * 2),
+    stage.clientHeight / 370
   );
 
   book.style.zoom = String(scale);

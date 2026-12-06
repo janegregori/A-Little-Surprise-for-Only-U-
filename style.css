@@ -1048,11 +1048,7 @@ body {
 
 }
 
-.rotate-prompt {
-  display: none;
-}
-
-@media (max-width: 700px) and (orientation: portrait) {
+@media (max-width: 900px) and (orientation: portrait) {
 
   body {
     overflow: hidden;
@@ -1061,25 +1057,20 @@ body {
   .app {
     height: 100dvh;
     min-height: 0;
-    padding: 24px;
+    padding: 10px;
     overflow: hidden;
   }
 
-  .rotate-prompt {
-    display: flex;
+  .book-stage {
+    width: 100%;
+    height: auto;
+    min-height: 0;
     flex: 1;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-
-    color: #555555;
-    font-size: 16px;
-    letter-spacing: 0.5px;
   }
 
-  .book-stage,
   .page-indicator {
-    display: none;
+    flex-shrink: 0;
+    margin-top: 10px;
   }
 
 }
