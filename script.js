@@ -1,4 +1,3 @@
-
 // ==========================================
 // BIRTHDAY PHOTOBOOK
 // PAGE FLIPPING FUNCTIONALITY
@@ -10,8 +9,13 @@ const sheets = Array.from(document.querySelectorAll(".sheet"));
 const pageStatus = document.getElementById("pageStatus");
 const stage = document.querySelector(".book-stage");
 const music = document.getElementById("birthdayMusic");
+
 const landscapeMobileQuery = window.matchMedia(
   "(max-width: 900px)"
+);
+
+const portraitMobileQuery = window.matchMedia(
+  "(max-width: 900px) and (orientation: portrait)"
 );
 
 // ==========================================
@@ -23,6 +27,10 @@ let isTurning = false;
 
 const totalSheets = sheets.length;
 const turnDuration = 950;
+
+// ==========================================
+// RESPONSIVE BOOK SCALING
+// ==========================================
 
 function fitBookToLandscape() {
 
@@ -44,6 +52,10 @@ function fitBookToLandscape() {
 window.addEventListener("resize", fitBookToLandscape);
 fitBookToLandscape();
 
+// ==========================================
+// FULLSCREEN
+// ==========================================
+
 function enterFullscreen() {
 
   const root = document.documentElement;
@@ -57,6 +69,10 @@ function enterFullscreen() {
   });
 
 }
+
+// ==========================================
+// MUSIC PLAYBACK
+// ==========================================
 
 function startMusic() {
 
@@ -236,8 +252,8 @@ book.addEventListener("click", (event) => {
 
   // Front cover: open book
   if (currentSheet === 0) {
-    enterFullscreen();
     nextPage();
+    enterFullscreen();
     return;
   }
 
@@ -248,12 +264,19 @@ book.addEventListener("click", (event) => {
   }
 
   const rect = book.getBoundingClientRect();
+  const isPortrait = portraitMobileQuery.matches;
 
   // Right page: move forward
-  if (event.clientX >= rect.left) {
+  if (isPortrait
+      ? event.clientY >= rect.top
+      : event.clientX >= rect.left) {
+
     nextPage();
+
   } else {
+
     previousPage();
+
   }
 
 });
@@ -272,10 +295,15 @@ stage.addEventListener("click", (event) => {
   }
 
   const rect = book.getBoundingClientRect();
+  const isPortrait = portraitMobileQuery.matches;
 
   // Click left page to go backward
-  if (event.clientX < rect.left) {
+  if (isPortrait
+      ? event.clientY < rect.top
+      : event.clientX < rect.left) {
+
     previousPage();
+
   }
 
 });
@@ -312,6 +340,8 @@ let suppressClick = false;
 
 stage.addEventListener("touchstart", (event) => {
 
+  suppressClick = false;
+
   touchStartX = event.changedTouches[0].screenX;
   touchStartY = event.changedTouches[0].screenY;
 
@@ -319,13 +349,19 @@ stage.addEventListener("touchstart", (event) => {
 
 stage.addEventListener("touchend", (event) => {
 
-  const differenceX =
+  const isPortrait = portraitMobileQuery.matches;
+
+  const deltaX =
     event.changedTouches[0].screenX - touchStartX;
 
-  const differenceY =
+  const deltaY =
     event.changedTouches[0].screenY - touchStartY;
 
-  // Ignore vertical scrolling.
+  // Adjust swipe direction for rotated landscape layout
+  const differenceX = isPortrait ? deltaY : deltaX;
+  const differenceY = isPortrait ? -deltaX : deltaY;
+
+  // Ignore vertical scrolling
   if (Math.abs(differenceY) > Math.abs(differenceX)) {
     return;
   }
@@ -368,10 +404,17 @@ updateStacking();
 updateBookPosition();
 updateNavigation();
 
+// Start music 10 seconds into the track
 if (music.readyState >= HTMLMediaElement.HAVE_METADATA) {
+
   music.currentTime = 10;
+
 } else {
+
   music.addEventListener("loadedmetadata", () => {
+
     music.currentTime = 10;
+
   }, { once: true });
+
 }
