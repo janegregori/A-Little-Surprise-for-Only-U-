@@ -39,10 +39,20 @@ function fitBookToLandscape() {
     return;
   }
 
+  const isPortrait = portraitMobileQuery.matches;
+
+  const availableWidth = isPortrait
+    ? window.innerHeight - 24
+    : stage.clientWidth;
+
+  const availableHeight = isPortrait
+    ? window.innerWidth - 45
+    : stage.clientHeight;
+
   const scale = Math.min(
     0.7,
-    stage.clientWidth / (540 * 2),
-    stage.clientHeight / 370
+    availableWidth / 1080,
+    availableHeight / 370
   );
 
   book.style.zoom = String(scale);
@@ -404,7 +414,7 @@ updateStacking();
 updateBookPosition();
 updateNavigation();
 
-// Start music 10 seconds into the track
+// Set music starting position to 10 seconds
 if (music.readyState >= HTMLMediaElement.HAVE_METADATA) {
 
   music.currentTime = 10;
