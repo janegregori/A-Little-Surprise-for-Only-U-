@@ -155,6 +155,11 @@ function nextPage() {
     return;
   }
 
+  // Start music when opening the front cover
+  if (currentSheet === 0 && music.paused) {
+    startMusic();
+  }
+
   isTurning = true;
 
   const sheet = sheets[currentSheet];
@@ -370,15 +375,3 @@ if (music.readyState >= HTMLMediaElement.HAVE_METADATA) {
     music.currentTime = 10;
   }, { once: true });
 }
-
-// Start immediately, 10 seconds into the track.
-startMusic();
-
-const unlockMusic = () => {
-  if (music.paused) {
-    startMusic();
-  }
-};
-
-document.addEventListener("pointerdown", unlockMusic, { once: true });
-document.addEventListener("keydown", unlockMusic, { once: true });
